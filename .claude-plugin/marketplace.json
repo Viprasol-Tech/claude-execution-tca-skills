@@ -1,0 +1,25 @@
+{
+  "name": "claude-execution-tca-skills",
+  "description": "Free Claude Code skills for trade execution and transaction cost analysis: TWAP/VWAP/POV and Almgren-Chriss schedules, market impact, implementation shortfall and slippage, order types and venue rules, smart order routing, and best execution.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "execution-desk",
+      "source": "./plugins/execution-desk",
+      "description": "6 skills: execution-algos, market-impact, tca-slippage, order-types-venues, smart-order-routing and best-execution, with a tested child-order scheduler and an implementation-shortfall calculator.",
+      "category": "finance",
+      "tags": [
+        "algorithmic-trading",
+        "execution",
+        "tca",
+        "vwap",
+        "twap",
+        "market-impact",
+        "slippage"
+      ]
+    }
+  ]
+}

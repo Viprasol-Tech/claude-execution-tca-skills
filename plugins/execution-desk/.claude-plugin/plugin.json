@@ -1,0 +1,26 @@
+{
+  "name": "execution-desk",
+  "displayName": "Execution Desk",
+  "version": "1.0.0",
+  "description": "Claude Code skills for executing orders well and measuring what it cost: TWAP, VWAP, POV and implementation-shortfall algorithms, Almgren-Chriss trajectories and square-root market impact, implementation shortfall, arrival and VWAP slippage and markouts, order types and auction and tick-size rules for equities, futures and crypto, smart order routing with fees and partial fills, and best-execution obligations (FINRA 5310, SEC Rules 605/606, MiFID II).",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-execution-tca-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-execution-tca-skills",
+  "license": "MIT",
+  "keywords": [
+    "algorithmic-trading",
+    "execution-algorithms",
+    "transaction-cost-analysis",
+    "vwap",
+    "twap",
+    "implementation-shortfall",
+    "market-impact",
+    "almgren-chriss",
+    "best-execution",
+    "claude-code-skills"
+  ]
+}
