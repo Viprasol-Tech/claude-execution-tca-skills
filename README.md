@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Execution and TCA Skills: trade big orders for less." width="100%">
 
-### Claude Code skills for trade execution and transaction cost analysis
+# Claude Trade Execution Skills: VWAP, TWAP, Slippage and TCA
+
+Claude Code skills for trade execution and transaction cost analysis.
 
 **TWAP, VWAP, POV and Almgren–Chriss schedules · market impact · implementation shortfall and slippage · order types and venue rules · smart order routing · best execution**<br>
 "Beat VWAP" and still lost 40 bps? These skills measure what your trades really cost and plan the next ones better.
@@ -13,7 +15,7 @@
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-execution-tca-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-execution-tca-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -65,7 +67,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-execution-tca-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -144,6 +154,30 @@ $ python exec_schedule.py ac --qty 1000000 --slices 5 --tau 1 --sigma 0.95 --eta
    5  trade           62,142   left                0
 kappa 0.607076   expected cost 911,226.99   std dev 603,430.67  (price units x shares)
 ```
+
+## ❓ Questions people ask
+
+### Can I reuse a Binance newClientOrderId after the first order fills?
+
+Yes, on Binance spot. A `newClientOrderId` must be unique among open orders only, so once an order has filled, another order with the same ID is accepted. A client order ID is a lookup key, not an idempotency guarantee. Query by it before any resend, or the same ID is accepted and you trade twice.
+[More on this](plugins/execution-desk/skills/order-types-venues/SKILL.md)
+
+### What does Binance error -1007 mean, and should I resend the order?
+
+Error -1007 (timeout) means the order status is unknown, not that it failed. Binance also says an HTTP 5XX must not be treated as a failure. Query the order by its client order ID, or check the user-data stream and recent trades, and resend only when the exchange confirms the order does not exist.
+[More on this](plugins/execution-desk/skills/smart-order-routing/SKILL.md)
+
+### What is the NSE freeze quantity for NIFTY and BANKNIFTY orders from October 2026?
+
+From 5 October 2026 (NSE circular NSE/FAOP/76693), the freeze quantity is NIFTY 3,510, BANKNIFTY 1,440, FINNIFTY 3,240, MIDCPNIFTY 5,760 and NIFTYNXT50 1,125. It is the largest single order, and bigger orders are rejected, not partly filled. Slice under it and check for newer circulars.
+[More on this](plugins/execution-desk/skills/order-types-venues/SKILL.md)
+
+### Has the SEC half-penny tick size rule taken effect yet?
+
+No. As of December 2026, the $0.01 tick and the 30-mil ($0.003) access-fee cap still apply. The SEC's 2024 amendments are postponed to the first business day of November 2027. They add a half-penny tick for stocks with a time-weighted average quoted spread of $0.015 or less, and a 10-mil cap.
+[More on this](plugins/execution-desk/skills/order-types-venues/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
